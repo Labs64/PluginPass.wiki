@@ -1,5 +1,5 @@
-Add following code in your plugin
-`
+Add the following code in your plugin
+```
     /**
      */
     public function general_options_callback()
@@ -21,4 +21,4 @@ Add following code in your plugin
             echo "<div class=\"notice notice-error\"><p>No valid license for $product_module_number found</p><p>$go_to_shop</p></div>";
         }
     }
-`
+```
