@@ -1,3 +1,3 @@
-* [[NetLicensing Gateway|Home]]
+* [[PluginPass|Home]]
   * [[NetLicensing setup|NetLicensing-setup]]
-  * [[MyCommerce]]
+  * [[Developers-Guide]]
