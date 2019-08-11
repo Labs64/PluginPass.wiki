@@ -1,9 +1,10 @@
-![NetLicensing / MyCommerce Integration Guide](https://netlicensing.io/img/netlicensing-stage-banner-01.png)
+![NetLicensing / MyCommerce Integration Guide](https://raw.githubusercontent.com/Labs64/PluginPass/master/assets/banner-772x250.png)
 
-This easy-to-follow tutorial will help you integrate [Labs64 NetLicensing](http://netlicensing.io) with eCommerce systems and covers license generation for vendor's products.
+This easy-to-follow tutorial will help you enable effective *License Management* for your WordPress plugins & themes using [Labs64 NetLicensing](http://netlicensing.io).
 
 Supported eCommerce systems:
-* [[MyCommerce]]
+* [[Developers Guide]]
+* [[NetLicensing Setup|NetLicensing-Setup]]
 * [FastSpring](https://github.com/Labs64/NetLicensing-FastSpring/wiki)
 
 #### License Acquisition Flow
