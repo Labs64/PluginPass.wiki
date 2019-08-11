@@ -1,3 +1,4 @@
 * [[PluginPass|Home]]
-  * [[NetLicensing Setup|NetLicensing-Setup]]
+  * [[NetLicensing Setup]]
+  * [[Plugin Configuration]]
   * [[Developers Guide]]
