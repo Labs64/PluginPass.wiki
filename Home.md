@@ -5,7 +5,6 @@ This easy-to-follow tutorial will help you enable effective *License Management*
 **Guidelines:**
 * [[NetLicensing Setup]]
 * [[Plugin Configuration]]
-* [[Define PluginPass as dependency]]
 
 **For Developers:**
 * [[Developers Guide]]
