@@ -2,4 +2,3 @@
   * [[NetLicensing Setup]]
   * [[Plugin Configuration]]
   * [[Developers Guide]]
-  * [[Define PluginPass as dependency]]
