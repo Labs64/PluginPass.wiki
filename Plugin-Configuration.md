@@ -59,7 +59,8 @@ The \PluginPass\Inc\Common\PluginPass_Guard class contains methods for conductin
 ### Constructor arguments
 - _string_ **$api_key**        : NetLicensing APIKey (recommended use APi KEY with role Licensee)
 - _string_ **$product_number** : NetLicensing product number.
-- _string_ **$plugin_name**    : The plugin name.
+- _string_ **$plugin_folder**    : Relative path to single plugin folder.
+- _boolean_ **$has_consent**    : (optional) False by default. Indicate whether you have the user's consent to the use his personal data and send it to netlicensing. Need only once when you have got user consent. 
 
 ### Example
 ```
@@ -67,9 +68,9 @@ The \PluginPass\Inc\Common\PluginPass_Guard class contains methods for conductin
 
 $api_key        = 'Your NetLicensing APIKey';
 $product_number = 'Your Product Number';
-$plugin_name    = 'Your Plugin Name';
+$plugin_folder  = 'your-plugin/your-plugin.php';
 
-$quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_name);
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder );
 ```
 
 ### Method validate
@@ -92,9 +93,9 @@ Validation for license models:
 
 $api_key        = 'Your NetLicensing APIKey';
 $product_number = 'Your Product Number';
-$plugin_name    = 'Your Plugin Name';
+$plugin_folder  = 'your-plugin/your-plugin.php';
 
-$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_name );
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
 $feature = 'your_product_module_number'; // "your_product_module_number" is number of product module
 
@@ -115,9 +116,9 @@ In this case $feature argument will contain the product module number and the li
 
 $api_key        = 'Your NetLicensing APIKey';
 $product_number = 'Your Product Number';
-$plugin_name    = 'Your Plugin Name';
+$plugin_folder  = 'your-plugin/your-plugin.php';
 
-$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_name );
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
 // let's imagine that we have product module number: "articles"
 // and several license template numbers: "create", "edit", "delete"
@@ -159,9 +160,9 @@ Return array of validation result
 
 $api_key        = 'Your NetLicensing APIKey';
 $product_number = 'Your Product Number';
-$plugin_name    = 'Your Plugin Name';
+$plugin_folder  = 'your-plugin/your-plugin.php';
 
-$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_name );
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
 print_r($quard->validation_result());
 
@@ -209,9 +210,9 @@ Redirect user to the Shop URL for license acquisition.
 
 $api_key        = 'Your NetLicensing APIKey';
 $product_number = 'Your Product Number';
-$plugin_name    = 'Your Plugin Name';
+$plugin_folder  = 'your-plugin/your-plugin.php';
 
-$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_name );
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
 $feature = 'your_product_module_number'; // "your_product_module_number" is number of product module
 
@@ -237,9 +238,9 @@ Generate shop URL for license acquisition.
 
 $api_key        = 'Your NetLicensing APIKey';
 $product_number = 'Your Product Number';
-$plugin_name    = 'Your Plugin Name';
+$plugin_folder  = 'your-plugin/your-plugin.php';
 
-$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_name );
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
 $feature = 'your_product_module_number'; // "your_product_module_number" is number of product module
 
@@ -263,8 +264,8 @@ if ( !$quard->validate( $feature ) ) {
         }
         $api_key = '06553fbc-836b-4b8e-92b6-142c2e8426cc';
         $product_number = 'P6N6UW7U4';
-        $plugin_name = 'PluginPass Demo';
-        $quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_name);
+        $plugin_folder  = 'your-plugin/your-plugin.php';
+        $quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder);
         $product_module_number = 'MN5VYRR54';
 
         if ($quard->validate($product_module_number)) {
