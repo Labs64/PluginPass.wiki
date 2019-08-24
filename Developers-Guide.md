@@ -1,3 +1,5 @@
+## Local Development
+
 1. Clone repository
 ```
 $ git clone https://github.com/Labs64/PluginPass.git
@@ -21,3 +23,10 @@ Now you can browse the site at [http://localhost:8000](http://localhost:8000) (u
 ```
 $ docker-compose down
 ```
+
+## Test Plugin
+
+The easiest way to test PluginPass is to create a new PluginPass Demo plugin using https://wppb.me
+* Plugin Name: `PluginPass Demo`
+* Plugin Slug: `pluginpass-demo`
+and extract downloaded ZIP file into `data/pluginpass-demo` folder
