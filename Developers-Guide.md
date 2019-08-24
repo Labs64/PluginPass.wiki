@@ -26,7 +26,11 @@ $ docker-compose down
 
 ## Test Plugin
 
-The easiest way to test PluginPass is to create a new PluginPass Demo plugin using https://wppb.me
+The easiest way to test PluginPass is to create a new _PluginPass Demo_ plugin using https://wppb.me
+
 * Plugin Name: `PluginPass Demo`
 * Plugin Slug: `pluginpass-demo`
-and extract downloaded ZIP file into `data/pluginpass-demo` folder
+
+and extract downloaded ZIP file into `data/pluginpass-demo` folder (Docker enabled)
+
+Copy [examples/class-pluginpass-demo-settings.php](https://github.com/Labs64/PluginPass/blob/master/examples/class-pluginpass-demo-settings.php) into `data/pluginpass-demo/admin`
