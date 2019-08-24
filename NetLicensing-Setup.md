@@ -52,4 +52,4 @@ Please note the following information:
 
 ## Next Steps
 
-_TODO_
+Refer to the plugin/theme configuration instructions at [[Plugin Configuration]].
