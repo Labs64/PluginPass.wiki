@@ -29,6 +29,8 @@ _Note: we recommend to create at least one _default_ free package, which will be
 
 ![](https://user-images.githubusercontent.com/1361258/63632553-c5c8f980-c640-11e9-8181-787f5d2fd94b.png)
 
+Note the generated Module Number, which will be used during the validation
+
 ## Generate API Key
 
 _Warning: As you need to perform validation requests from the customer's WordPress instance, the secure API Key authentication is recommended._
@@ -36,3 +38,18 @@ _Warning: As you need to perform validation requests from the customer's WordPre
 Open ["Settings"](https://ui.netlicensing.io/#/settings) page and _"Add API key"_ with the Role _"Licensee"_
 
 ![](https://user-images.githubusercontent.com/1361258/63632558-c6619000-c640-11e9-88d5-a31c522e9fb6.png)
+
+Note the generated API Key Number, which will be used during the validation
+
+## Summary
+
+With the above step-by-step instruction, you've created a NetLicensing configuration for your WordPress plugin/theme.
+
+Please note the following information:
+* Product Number
+* Module Number
+* API Key
+
+## Next Steps
+
+_TODO_
