@@ -41,28 +41,28 @@ The easiest way to test PluginPass is to:
 
 * `data/pluginpass-demo/admin/class-pluginpass-demo-admin.php`
 ```
-	public function __construct( $plugin_name, $version ) {
+public function __construct( $plugin_name, $version ) {
 
-		$this->plugin_name = $plugin_name;
-		$this->version = $version;
+	$this->plugin_name = $plugin_name;
+	$this->version = $version;
 
-    require_once plugin_dir_path( dirname( __FILE__ ) ) .  'admin/class-pluginpass-demo-settings.php';
-	}
+	require_once plugin_dir_path( dirname( __FILE__ ) ) .  'admin/class-pluginpass-demo-settings.php';
+}
 ```
 
 * `data/pluginpass-demo/includes/class-pluginpass-demo.php`
 ```
-	private function define_admin_hooks() {
+private function define_admin_hooks() {
 
-		$plugin_admin = new Pluginpass_Demo_Admin( $this->get_plugin_name(), $this->get_version() );
+	$plugin_admin = new Pluginpass_Demo_Admin( $this->get_plugin_name(), $this->get_version() );
 
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
+	$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
+	$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 
-		$plugin_settings = new Pluginpass_Demo_Settings( $this->get_plugin_name(), $this->get_version() );
-		$this->loader->add_action( 'admin_menu', $plugin_settings, 'pluginpass_demo_options_menu' );
-		$this->loader->add_action( 'admin_init', $plugin_settings, 'pluginpass_demo_options_page' );
-	}
+	$plugin_settings = new Pluginpass_Demo_Settings( $this->get_plugin_name(), $this->get_version() );
+	$this->loader->add_action( 'admin_menu', $plugin_settings, 'pluginpass_demo_options_menu' );
+	$this->loader->add_action( 'admin_init', $plugin_settings, 'pluginpass_demo_options_page' );
+}
 ```
 
 PluginPass Demo plugin should be visible now in your local WordPress instance.
