@@ -1,3 +1,14 @@
+## Track plugin/theme usage
+
+You can list all customers for a particular product by opening product details and clicking on customers link
+
+![](https://user-images.githubusercontent.com/1361258/63632555-c6619000-c640-11e9-9e2f-641dc0dcb2ef.png)
+
+Customers list view
+
+![](https://user-images.githubusercontent.com/1361258/63632549-c5306300-c640-11e9-8e89-a32568507166.png)
+
+
 ## Disable plugin on customer's WordPress instance
 
 You can deactivate customer WordPress instance from being validated by opening the chosen Customer and change the status to _"Inactive"_.
