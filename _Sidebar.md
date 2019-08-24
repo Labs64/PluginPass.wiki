@@ -2,5 +2,7 @@
   * [[NetLicensing Setup]]
   * [[Plugin Configuration]]
   * [[FAQ]]
+
 ---
-  * [[Developers Guide]]
+
+* [[Developers Guide]]
