@@ -5,6 +5,7 @@ This easy-to-follow tutorial will help you enable effective *License Management*
 **Guidelines:**
 * [[NetLicensing Setup]]
 * [[Plugin Configuration]]
+* [[FAQ]]
 
 **For Developers:**
 * [[Developers Guide]]
