@@ -4,10 +4,18 @@ You can list all customers for a particular product by opening product details a
 
 ![](https://user-images.githubusercontent.com/1361258/63632555-c6619000-c640-11e9-9e2f-641dc0dcb2ef.png)
 
-Customers list view
+[Customers](https://ui.netlicensing.io/#/customers) list view will be opened and filtered by the chosen product.
 
 ![](https://user-images.githubusercontent.com/1361258/63632549-c5306300-c640-11e9-8e89-a32568507166.png)
 
+Here you can search and access single customers details, change status or even delete customer record.
+
+## Manage customers' licenses
+
+On the Customer detail page, you can review _Customer Name_ (WordPress instance name),  _Customer Number_ (WordPress URL) and available _Licenses_.
+You can also access License details, change status or even delete license record.
+
+![](https://user-images.githubusercontent.com/1361258/63632552-c5c8f980-c640-11e9-97e9-72068f0f27eb.png)
 
 ## Disable plugin on customer's WordPress instance
 
