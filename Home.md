@@ -9,5 +9,5 @@ This easy-to-follow tutorial will help you enable effective *License Management*
 **For Developers:**
 * [[Developers Guide]]
 
-#### License Acquisition Flow
-![NetLicensing / Gateway Integration How-To](https://raw.githubusercontent.com/wiki/Labs64/NetLicensing-Gateway/images/00_external-ecommerce-flow.png)
+#### NetLicensing / WordPress Overview
+![NetLicensing / WordPress Overview](https://user-images.githubusercontent.com/1361258/63633320-4db60000-c64f-11e9-95e2-7de7e31dd8f0.png)
