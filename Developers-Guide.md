@@ -26,16 +26,18 @@ $ docker-compose down
 
 ## Test Plugin
 
-The easiest way to test PluginPass is to create a new _PluginPass Demo_ plugin using https://wppb.me
+The easiest way to test PluginPass is to:
+
+1. Create a new _PluginPass Demo_ plugin using https://wppb.me
 
 * Plugin Name: `PluginPass Demo`
 * Plugin Slug: `pluginpass-demo`
 
-and extract downloaded ZIP file into `data/pluginpass-demo` folder (Docker enabled)
+2. Extract downloaded ZIP file into `data/pluginpass-demo` folder (Docker enabled)
 
-Copy [examples/class-pluginpass-demo-settings.php](https://github.com/Labs64/PluginPass/blob/master/examples/class-pluginpass-demo-settings.php) into `data/pluginpass-demo/admin` and adjust `$api_key`, `$product_number` and `$product_module_number` according to the product configuration made in [[NetLicensing Setup]].
+3. Copy [examples/class-pluginpass-demo-settings.php](https://github.com/Labs64/PluginPass/blob/master/examples/class-pluginpass-demo-settings.php) into `data/pluginpass-demo/admin` and adjust `$api_key`, `$product_number` and `$product_module_number` according to the product configuration made in [[NetLicensing Setup]].
 
-Register PluginPass Demo settings page:
+4. Register PluginPass Demo settings page:
 
 * `data/pluginpass-demo/admin/class-pluginpass-demo-admin.php`
 ```
@@ -62,3 +64,6 @@ Register PluginPass Demo settings page:
 		$this->loader->add_action( 'admin_init', $plugin_settings, 'pluginpass_demo_options_page' );
 	}
 ```
+
+PluginPass Demo plugin should be visible now in your local WordPress instance.
+After plugin activation a new admin menu item will be accessible: `Settings->PluginPass Demo`.
