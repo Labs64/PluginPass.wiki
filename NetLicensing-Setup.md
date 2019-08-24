@@ -1,5 +1,6 @@
-To access the NetLicensing Management Console you will need a NetLicensing vendor account. If you do not have one already, [signup here](https://go.netlicensing.io/console/v2/content/register.xhtml).
+To access the NetLicensing Management Console you will need a NetLicensing vendor account. If you do not have one already, [signup here](https://ui.netlicensing.io/#/register).
 
-After you've logged in to NetLicensing Management Console you'll need to create a _Product_, _Product Module_ and _License Template(-s)_. _Demo Data_ setup wizard is strongly recommended for first-time users.
+After you've logged in to [NetLicensing Management Console](https://ui.netlicensing.io) you'll need to create your Product configuration.
 
-_TODO_
+## Create Product
+![](https://user-images.githubusercontent.com/1361258/63632557-c6619000-c640-11e9-82ed-52ffa459986a.png)
