@@ -1,3 +1,13 @@
+## GDPR: How to update user consent
+
+Plugin or theme developer is responsible to collect user's consent to process data using Labs64 NetLicensing services.
+See more at https://wordpress.org/plugins/pluginpass-pro-plugintheme-licensing/ (Controller’s Responsibilities)
+Without valid user's consent, NetLicensing validation call will be bypassed and plugin/theme instance won't be validated, therefore.
+
+After collecting user's consent, the consent timestamp can be saved for further use in the database using the following code snippet:
+
+`$quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder, true /*has_consent*/);`
+
 ## Track plugin/theme usage
 
 You can list all customers for a particular product by opening product details and clicking on customers link
