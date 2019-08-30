@@ -2,9 +2,9 @@
 
 This easy-to-follow tutorial will help you enable effective *License Management* for your WordPress plugins & themes using [Labs64 NetLicensing](http://netlicensing.io).
 
-**Guidelines:**
-* [[NetLicensing Setup]]
-* [[Plugin Configuration]]
+**Getting Started:**
+* [[Set up NetLicensing]]
+* [[Integrate PluginPass]]
 * [[FAQ]]
 
 **For Developers:**
