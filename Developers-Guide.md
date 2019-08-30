@@ -35,7 +35,7 @@ The easiest way to test PluginPass is to:
 
 2. Extract downloaded ZIP file into `data/pluginpass-demo` folder (Docker enabled)
 
-3. Copy [examples/class-pluginpass-demo-settings.php](https://github.com/Labs64/PluginPass/blob/master/examples/class-pluginpass-demo-settings.php) into `data/pluginpass-demo/admin` and adjust `$api_key`, `$product_number` and `$product_module_number` according to the product configuration made in [[NetLicensing Setup]].
+3. Copy [examples/class-pluginpass-demo-settings.php](https://github.com/Labs64/PluginPass/blob/master/examples/class-pluginpass-demo-settings.php) into `data/pluginpass-demo/admin` and adjust `$api_key`, `$product_number` and `$product_module_number` according to the product configuration made in [[Set up NetLicensing]].
 
 4. Register PluginPass Demo settings page:
 
