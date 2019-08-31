@@ -14,4 +14,4 @@ This easy-to-follow tutorial will help you enable effective *License Management*
 
 [PluginPass](https://wordpress.org/plugins/pluginpass-pro-plugintheme-licensing/) is defined as a dependency to your WordPress plugin/theme and handles entire communication in a **secure way** with the [Labs64 NetLicensing](https://netlicensing.io), and allows plugins/themes activation and validation at customer's WordPress instance, as well as new Licenses acquisition or Licenses renewal.
 
-![NetLicensing / WordPress Overview](https://user-images.githubusercontent.com/1361258/63633320-4db60000-c64f-11e9-95e2-7de7e31dd8f0.png)
+![NetLicensing / WordPress Overview](https://github.com/Labs64/PluginPass/blob/master/docs/pluginpass-overview.png)
