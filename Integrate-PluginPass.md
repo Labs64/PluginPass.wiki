@@ -1,35 +1,37 @@
+To be able to use PluginPass functions you need to define plugin as a dependency to your plugin and/or theme.
 
 ## Define PluginPass as a dependency
 
-First of all, you need to add PluginPass as a dependency for your plugin.
+Following options can be suggested to achieve this.
 
-### Method 1 - Using register_activation_hook:
+### Method 1 - Using `register_activation_hook`
 
-Create the "Your Plugin" in plugins/your-plugin/your-plugin.php:
+Add the following code snippet to the activation hook of your plugin:
 
 ```
 <?php
-register_activation_hook( __FILE__, 'your_plugin_activate' );
+register_activation_hook( __FILE__, 'my_plugin_activate' );
 
-function your_plugin_activate(){
+function my_plugin_activate() {
 
     // Require PluginPass plugin
     if ( ! is_plugin_active( 'pluginpass/pluginpass.php' ) and current_user_can( 'activate_plugins' ) ) {
         // Stop activation redirect and show error
         wp_die('Sorry, but this plugin requires the PluginPass Plugin to be installed and active. <br><a href="' . admin_url( 'plugins.php' ) . '">&laquo; Return to Plugins</a>');
     }
+
 }
 ```
 
-### Method 2 - Using admin_init and admin_notices
-Create the "Your Plugin" in plugins/your-plugin/your-plugin.php:
+### Method 2 - Using `admin_init and admin_notices`
+Create the "My Plugin" in plugins/my-plugin/my-plugin.php:
 ```
 <?php
-add_action( 'admin_init', 'your_plugin_has_pluginpass_plugin' );
+add_action( 'admin_init', 'my_plugin_has_pluginpass_plugin' );
 
-function your_plugin_has_pluginpass_plugin() {
+function my_plugin_has_pluginpass_plugin() {
     if ( is_admin() && current_user_can( 'activate_plugins' ) &&  !is_plugin_active( 'pluginpass/pluginpass.php' ) ) {
-        add_action( 'admin_notices', 'your_plugin_notice' );
+        add_action( 'admin_notices', 'my_plugin_notice' );
 
         deactivate_plugins( plugin_basename( __FILE__ ) ); 
 
@@ -39,7 +41,7 @@ function your_plugin_has_pluginpass_plugin() {
     }
 }
 
-function your_plugin_notice(){
+function my_plugin_notice() {
     ?><div class="error"><p>Sorry, but Your Plugin requires the Pluginpass plugin to be installed and active.</p></div><?php
 }
 ```
@@ -49,18 +51,18 @@ function your_plugin_notice(){
 The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for conducting validation and obtaining validation results.
 
 ### Constructor arguments
-- _string_ **$api_key**        : NetLicensing APIKey (recommended use APi KEY with role Licensee)
-- _string_ **$product_number** : NetLicensing product number.
+- _string_ **$api_key**          : NetLicensing API Key (recommended use API Key with role Licensee)
+- _string_ **$product_number**   : NetLicensing product number.
 - _string_ **$plugin_folder**    : Relative path to single plugin folder.
-- _boolean_ **$has_consent**    : (optional) False by default. Indicate whether you have the user's consent to the use his personal data and send it to netlicensing. Need only once when you have got user consent. 
+- _boolean_ **$has_consent**     : (optional) False by default. Indicate whether you have the user's consent to the use his personal data and send it to netlicensing. Need only once when you have got user consent. 
 
 ### Example
 ```
 <?php
 
-$api_key        = 'Your NetLicensing APIKey';
-$product_number = 'Your Product Number';
-$plugin_folder  = 'your-plugin/your-plugin.php';
+$api_key        = 'My NetLicensing API Key';
+$product_number = 'My Product Number';
+$plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder );
 ```
@@ -83,32 +85,32 @@ Validation for license models:
 ```
 <?php
 
-$api_key        = 'Your NetLicensing APIKey';
-$product_number = 'Your Product Number';
-$plugin_folder  = 'your-plugin/your-plugin.php';
+$api_key        = 'My NetLicensing API Key';
+$product_number = 'My Product Number';
+$plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'your_product_module_number'; // "your_product_module_number" is number of product module
+$feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( $quard->validate( $feature ) ) {
-	// user has had valid license for product module with number "your_product_module_number"
+	// user has had valid license for product module with number "my_product_module_number"
 	
 	// ...
-	// your code
+	// my code
 } 
 
 ```
 Validation for license models:
 * [Multi-Feature](https://www.labs64.de/confluence/display/NLICPUB/Multi-Feature)
 
-In this case $feature argument will contain the product module number and the license template number joined by a dot, example "your_product_module_number.your_license_template_number".
+In this case $feature argument will contain the product module number and the license template number joined by a dot, example "my_product_module_number.my_license_template_number".
 ```
 <?php
 
-$api_key        = 'Your NetLicensing APIKey';
-$product_number = 'Your Product Number';
-$plugin_folder  = 'your-plugin/your-plugin.php';
+$api_key        = 'My NetLicensing API Key';
+$product_number = 'My Product Number';
+$plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
@@ -120,7 +122,7 @@ if ( $quard->validate( 'articles.create' ) ) {
 	// user has had valid license for product module with number "articles" and license template with number "create"
 
 	// ...
-	// your code
+	// my code
 }
 
 
@@ -128,14 +130,14 @@ if ( $quard->validate( 'articles.edit' ) ) {
 	// user has had valid license for product module with number "articles" and license template with number "edit"
 
 	// ...
-	// your code
+	// my code
 }
 
 if ( $quard->validate( 'articles.delete' ) ) {
 	// user has had valid license for product module with number "articles" and license template with number "delete"
 
 	// ...
-	// your code
+	// my code
 }
 ```
 ### Method validation_result
@@ -150,9 +152,9 @@ Return array of validation result
 ```
 <?php
 
-$api_key        = 'Your NetLicensing APIKey';
-$product_number = 'Your Product Number';
-$plugin_folder  = 'your-plugin/your-plugin.php';
+$api_key        = 'My NetLicensing API Key';
+$product_number = 'My Product Number';
+$plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
@@ -200,19 +202,19 @@ Redirect user to the Shop URL for license acquisition.
 ```
 <?php
 
-$api_key        = 'Your NetLicensing APIKey';
-$product_number = 'Your Product Number';
-$plugin_folder  = 'your-plugin/your-plugin.php';
+$api_key        = 'My NetLicensing API Key';
+$product_number = 'My Product Number';
+$plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'your_product_module_number'; // "your_product_module_number" is number of product module
+$feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( !$quard->validate( $feature ) ) {
-	// user hasn't had valid license for product module with number "your_product_module_number"
+	// user hasn't had valid license for product module with number "my_product_module_number"
 
 	// open shop
-	$quard->open_shop('http://your-domain.com/success', 'Back to site', 'http://your-domain.com/cancel', 'Cancel and Back to site');
+	$quard->open_shop('http://my-domain.com/success', 'Back to site', 'http://my-domain.com/cancel', 'Cancel and Back to site');
 }
 ```
 
@@ -228,16 +230,16 @@ Generate shop URL for license acquisition.
 ```
 <?php
 
-$api_key        = 'Your NetLicensing APIKey';
-$product_number = 'Your Product Number';
-$plugin_folder  = 'your-plugin/your-plugin.php';
+$api_key        = 'My NetLicensing API Key';
+$product_number = 'My Product Number';
+$plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'your_product_module_number'; // "your_product_module_number" is number of product module
+$feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( !$quard->validate( $feature ) ) {
-	// user hasn't had valid license for product module with number "your_product_module_number"
+	// user hasn't had valid license for product module with number "my_product_module_number"
 
 	// get shop url
 	echo $quard->get_shop_url(); // https://go.netlicensing.io/shop/v2/?shoptoken=686f5554-5978-4a68-a7f0-0b4996e8826c 
