@@ -52,4 +52,4 @@ Please note the following information:
 
 ## Next Steps
 
-Refer to the plugin/theme configuration instructions at [[Plugin Configuration]].
+Refer to the plugin/theme configuration instructions at [[Integrate PluginPass]].
