@@ -1,16 +1,14 @@
-# Define PluginPass as dependency
+
+## Define PluginPass as a dependency
+
 First of all, you need to add PluginPass as a dependency for your plugin.
+
 ### Method 1 - Using register_activation_hook:
+
 Create the "Your Plugin" in plugins/your-plugin/your-plugin.php:
 
 ```
 <?php
-/*
-Plugin Name: Your Plugin
-Description: PluginPass Plugin should be installed and active to use this plugin.
-Version: 1.0.0
-*/
-
 register_activation_hook( __FILE__, 'your_plugin_activate' );
 
 function your_plugin_activate(){
@@ -21,19 +19,12 @@ function your_plugin_activate(){
         wp_die('Sorry, but this plugin requires the PluginPass Plugin to be installed and active. <br><a href="' . admin_url( 'plugins.php' ) . '">&laquo; Return to Plugins</a>');
     }
 }
-
 ```
 
 ### Method 2 - Using admin_init and admin_notices
 Create the "Your Plugin" in plugins/your-plugin/your-plugin.php:
 ```
 <?php
-/*
-Plugin Name: Your Plugin
-Description: PluginPass Plugin should be installed and active to use this plugin.
-Version: 1.0.0
-*/
-
 add_action( 'admin_init', 'your_plugin_has_pluginpass_plugin' );
 
 function your_plugin_has_pluginpass_plugin() {
@@ -53,8 +44,9 @@ function your_plugin_notice(){
 }
 ```
 
-# Class PluginPass_Guard
-The \PluginPass\Inc\Common\PluginPass_Guard class contains methods for conducting validation and obtaining validation results.
+## Validate plugin & theme features
+
+The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for conducting validation and obtaining validation results.
 
 ### Constructor arguments
 - _string_ **$api_key**        : NetLicensing APIKey (recommended use APi KEY with role Licensee)
@@ -253,26 +245,24 @@ if ( !$quard->validate( $feature ) ) {
 ```
 
 ## Code sample
+
 ```
-    public function general_options_callback()
-    {
-        if (!is_plugin_active('pluginpass/pluginpass.php') and current_user_can('activate_plugins')) {
-            // Stop activation redirect and show error
-            wp_die('Sorry, but this plugin requires the PluginPass Plugin to be installed and active. <br>');
-        }
-        $api_key = '588a16b3-d8b8-4a37-8965-b217eb93dc70';
-        $product_number = 'P6N6UW7U4';
-        $product_module_number = 'MN5VYRR54';
-        $plugin_folder = 'pluginpass-demo/pluginpass-demo.php';
-        $quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder, true /*has_consent*/);
-        if ($quard->validate($product_module_number)) {
-            echo "<div class=\"notice notice-success\"><p>Valid license(-s) for $product_module_number found.</p></div>";
-        } else {
-            $go_to_shop = $quard->get_shop_url();
-            echo "<div class=\"notice notice-error\"><p>No valid license(-s) for $product_module_number found!</p><p>Acquire licenses here: $go_to_shop</p></div>";
-        }
-        echo '<p>RAW Validation Result:</p><pre>';
-        print_r($quard->validation_result());
-        echo  '</pre>';
+    if (!is_plugin_active('pluginpass/pluginpass.php') and current_user_can('activate_plugins')) {
+        // Stop activation redirect and show error
+        wp_die('Sorry, but this plugin requires the PluginPass Plugin to be installed and active. <br>');
     }
+    $api_key = '588a16b3-d8b8-4a37-8965-b217eb93dc70';
+    $product_number = 'P6N6UW7U4';
+    $product_module_number = 'MN5VYRR54';
+    $plugin_folder = 'pluginpass-demo/pluginpass-demo.php';
+    $quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder, true /*has_consent*/);
+    if ($quard->validate($product_module_number)) {
+        echo "<div class=\"notice notice-success\"><p>Valid license(-s) for $product_module_number found.</p></div>";
+    } else {
+        $go_to_shop = $quard->get_shop_url();
+        echo "<div class=\"notice notice-error\"><p>No valid license(-s) for $product_module_number found!</p><p>Acquire licenses here: $go_to_shop</p></div>";
+    }
+    echo '<p>RAW Validation Result:</p><pre>';
+    print_r($quard->validation_result());
+    echo  '</pre>';
 ```
