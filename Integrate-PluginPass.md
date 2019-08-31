@@ -1,4 +1,4 @@
-To be able to use PluginPass functions you need to define plugin as a [dependency](#define-pluginpass-as-a-dependency) to your plugin and/or theme.
+To be able to use PluginPass [functions](#validate-plugin--theme-features) you need to define plugin as a [dependency](#define-pluginpass-as-a-dependency) to your plugin and/or theme.
 
 ## Define PluginPass as a dependency
 
