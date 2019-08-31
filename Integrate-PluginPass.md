@@ -25,13 +25,13 @@ function my_plugin_activate() {
 
 ### Method 2 - Using `admin_init and admin_notices`
 
-Create "My Plugin" in plugins/my-plugin/my-plugin.php:
+Add admin area action with the following code snippet:
 
 ```
 <?php
-add_action( 'admin_init', 'my_plugin_has_pluginpass_plugin' );
+add_action( 'admin_init', 'my_plugin_check_pluginpass' );
 
-function my_plugin_has_pluginpass_plugin() {
+function my_plugin_check_pluginpass() {
     if ( is_admin() && current_user_can( 'activate_plugins' ) &&  !is_plugin_active( 'pluginpass-pro-plugintheme-licensing/pluginpass.php' ) ) {
         add_action( 'admin_notices', 'my_plugin_notice' );
 
@@ -51,13 +51,13 @@ function my_plugin_notice() {
 
 ## Validate plugin & theme features
 
-The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for conducting validation and obtaining validation results.
+The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for performing plugin/teme validation as well as other useful functions to work with the NetLicensing [RESTful API](https://www.labs64.de/confluence/x/pwCo).
 
 #### Constructor arguments
-- _string_ **$api_key**          : NetLicensing API Key (recommended use API Key with role Licensee)
-- _string_ **$product_number**   : NetLicensing product number.
-- _string_ **$plugin_folder**    : Relative path to single plugin folder.
-- _boolean_ **$has_consent**     : (optional) False by default. Indicate whether you have the user's consent to the use of his personal data and send it to netlicensing. Need only once when you have got user consent. 
+- _string_ **$api_key**          : NetLicensing API Key (API Key with role _Licensee_ is recommended)
+- _string_ **$product_number**   : NetLicensing product number
+- _string_ **$plugin_folder**    : Relative path to your plugin folder
+- _boolean_ **$has_consent**     : (optional) False by default. Indicate whether you have the user's consent to use his personal data and send it to NetLicensing.
 
 #### Examples
 ```
@@ -67,11 +67,12 @@ $api_key        = 'My NetLicensing API Key';
 $product_number = 'My Product Number';
 $plugin_folder  = 'my-plugin/my-plugin.php';
 
-$quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder );
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 ```
 
 ### Method `validate`
-Validate plugin feature for the current wordpress instance.
+
+Validate plugin feature(-s) for the current WordPress instance.
 
 #### Arguments
 *  _string_ **$feature** : The plugin feature to be checked, equal NetLicensing "product module number", or if you use feature license model equal "product module number.license template number".
