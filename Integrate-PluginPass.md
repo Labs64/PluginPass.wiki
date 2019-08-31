@@ -15,7 +15,7 @@ register_activation_hook( __FILE__, 'my_plugin_activate' );
 function my_plugin_activate() {
 
     // Require PluginPass plugin
-    if ( ! is_plugin_active( 'pluginpass/pluginpass.php' ) and current_user_can( 'activate_plugins' ) ) {
+    if ( is_admin() && current_user_can( 'activate_plugins' ) &&  !is_plugin_active( 'pluginpass-pro-plugintheme-licensing/pluginpass.php' ) ) {
         // Stop activation redirect and show error
         wp_die('Sorry, but this plugin requires the PluginPass Plugin to be installed and active. <br><a href="' . admin_url( 'plugins.php' ) . '">&laquo; Return to Plugins</a>');
     }
@@ -24,13 +24,15 @@ function my_plugin_activate() {
 ```
 
 ### Method 2 - Using `admin_init and admin_notices`
-Create the "My Plugin" in plugins/my-plugin/my-plugin.php:
+
+Create "My Plugin" in plugins/my-plugin/my-plugin.php:
+
 ```
 <?php
 add_action( 'admin_init', 'my_plugin_has_pluginpass_plugin' );
 
 function my_plugin_has_pluginpass_plugin() {
-    if ( is_admin() && current_user_can( 'activate_plugins' ) &&  !is_plugin_active( 'pluginpass/pluginpass.php' ) ) {
+    if ( is_admin() && current_user_can( 'activate_plugins' ) &&  !is_plugin_active( 'pluginpass-pro-plugintheme-licensing/pluginpass.php' ) ) {
         add_action( 'admin_notices', 'my_plugin_notice' );
 
         deactivate_plugins( plugin_basename( __FILE__ ) ); 
@@ -50,13 +52,13 @@ function my_plugin_notice() {
 
 The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for conducting validation and obtaining validation results.
 
-### Constructor arguments
+#### Constructor arguments
 - _string_ **$api_key**          : NetLicensing API Key (recommended use API Key with role Licensee)
 - _string_ **$product_number**   : NetLicensing product number.
 - _string_ **$plugin_folder**    : Relative path to single plugin folder.
-- _boolean_ **$has_consent**     : (optional) False by default. Indicate whether you have the user's consent to the use his personal data and send it to netlicensing. Need only once when you have got user consent. 
+- _boolean_ **$has_consent**     : (optional) False by default. Indicate whether you have the user's consent to the use of his personal data and send it to netlicensing. Need only once when you have got user consent. 
 
-### Example
+#### Examples
 ```
 <?php
 
@@ -67,21 +69,24 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder );
 ```
 
-### Method validate
+### Method `validate`
 Validate plugin feature for the current wordpress instance.
 
 #### Arguments
-*  _string_ **$feature** : The plugin feature to be checked, equal NetLicensing "product module number", or if you use feature  license model equal "product module number.license template number".
+*  _string_ **$feature** : The plugin feature to be checked, equal NetLicensing "product module number", or if you use feature license model equal "product module number.license template number".
 
 #### Returns
 * _boolean_ : The status, whether this feature is available.
 
 #### Examples
+
 Validation for license models:
-* [Try & Buy (Time Limited Evaluation)](https://www.labs64.de/confluence/pages/viewpage.action?pageId=11010231)
-* [Subscription (Time Volume)](https://www.labs64.de/confluence/pages/viewpage.action?pageId=11010234)
-* [Pay-per-Use](https://www.labs64.de/confluence/display/NLICPUB/Pay-per-Use)
-* [Quota](https://www.labs64.de/confluence/display/NLICPUB/Quota)
+
+* [Try & Buy (Time Limited Evaluation)](http://l64.cc/nlTNB)
+* [Subscription (Time Volume)](http://l64.cc/nlSUB)
+* [Pay-per-Use](http://l64.cc/nlPPU)
+* [Quota](http://l64.cc/nlQTA)
+
 ```
 <?php
 
@@ -94,17 +99,20 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 $feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( $quard->validate( $feature ) ) {
-	// user has had valid license for product module with number "my_product_module_number"
-	
+	// user has had a valid license for product module with number "my_product_module_number"
 	// ...
-	// my code
 } 
 
 ```
-Validation for license models:
-* [Multi-Feature](https://www.labs64.de/confluence/display/NLICPUB/Multi-Feature)
+
+License Models Validation:
+
+* [Multi-Feature](http://l64.cc/nlMFT)
 
 In this case $feature argument will contain the product module number and the license template number joined by a dot, example "my_product_module_number.my_license_template_number".
+
+#### Examples
+
 ```
 <?php
 
@@ -119,35 +127,32 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 
 
 if ( $quard->validate( 'articles.create' ) ) {
-	// user has had valid license for product module with number "articles" and license template with number "create"
-
+	// user has had a valid license for product module with number "articles" and license template with the number "create"
 	// ...
-	// my code
 }
 
-
 if ( $quard->validate( 'articles.edit' ) ) {
-	// user has had valid license for product module with number "articles" and license template with number "edit"
-
+	// user has had a valid license for product module with number "articles" and license template with the number "edit"
 	// ...
-	// my code
 }
 
 if ( $quard->validate( 'articles.delete' ) ) {
-	// user has had valid license for product module with number "articles" and license template with number "delete"
-
+	// user has had a valid license for product module with number "articles" and license template with the number "delete"
 	// ...
-	// my code
 }
 ```
-### Method validation_result
-Return array of validation result
+
+### Method `validation_result`
+
+Return array of the validation result
 
 #### Arguments
 *  _string_ **$feature** : The plugin feature to return result (optional), if doesn't set returns the entire validation result.
 
 #### Returns
 * _array_ || _null_ : Return array of validation result or null if validation doen't exists.
+
+#### Examples
 
 ```
 <?php
@@ -187,17 +192,19 @@ print_r($quard->validation_result('Some Product Module Number'));
  *   [productModuleNumber] => Some Product Module Number
  * )
  */
-
-
 ```
-### Method open_shop
-Redirect user to the Shop URL for license acquisition.
+
+### Method `open_shop`
+
+Redirect the user to the Shop URL for license acquisition.
 
 #### Arguments
 *  _string_ **$successUrl** : (optional) Take customers to this URL when they finish checkout.
 *  _string_ **$successUrlTitle** : (optional) Shop link title for successful checkout process.
 *  _string_ **$cancelUrl** : (optional) Take customers to this URL when they cancel their checkout.
 *  _string_ **$cancelUrlTitle** : (optional) Shop link title for cancel checkout process.
+
+#### Examples
 
 ```
 <?php
@@ -211,14 +218,15 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 $feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( !$quard->validate( $feature ) ) {
-	// user hasn't had valid license for product module with number "my_product_module_number"
+	// user hasn't had a valid license for product module with number "my_product_module_number"
 
 	// open shop
 	$quard->open_shop('http://my-domain.com/success', 'Back to site', 'http://my-domain.com/cancel', 'Cancel and Back to site');
 }
 ```
 
-### Method get_shop_url
+### Method `get_shop_url`
+
 Generate shop URL for license acquisition.
 
 #### Arguments
@@ -227,6 +235,8 @@ Generate shop URL for license acquisition.
 *  _string_ **$cancelUrl** : (optional) Take customers to this URL when they cancel their checkout.
 *  _string_ **$cancelUrlTitle** : (optional) Shop link title for cancel checkout process.
 
+#### Examples
+
 ```
 <?php
 
@@ -239,7 +249,7 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 $feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( !$quard->validate( $feature ) ) {
-	// user hasn't had valid license for product module with number "my_product_module_number"
+	// user hasn't had a valid license for product module with number "my_product_module_number"
 
 	// get shop url
 	echo $quard->get_shop_url(); // https://go.netlicensing.io/shop/v2/?shoptoken=686f5554-5978-4a68-a7f0-0b4996e8826c 
