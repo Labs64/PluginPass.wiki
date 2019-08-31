@@ -17,7 +17,7 @@ function my_plugin_activate() {
     // Require PluginPass plugin
     if ( is_admin() && current_user_can( 'activate_plugins' ) &&  !is_plugin_active( 'pluginpass-pro-plugintheme-licensing/pluginpass.php' ) ) {
         // Stop activation redirect and show error
-        wp_die('Sorry, but this plugin requires the PluginPass Plugin to be installed and active. <br><a href="' . admin_url( 'plugins.php' ) . '">&laquo; Return to Plugins</a>');
+        wp_die('This plugin/theme requires PluginPass plugin to be installed and active. <br><a href="' . admin_url( 'plugins.php' ) . '">Install PluginPass now &raquo;</a>');
     }
 
 }
@@ -44,7 +44,8 @@ function my_plugin_has_pluginpass_plugin() {
 }
 
 function my_plugin_notice() {
-    ?><div class="error"><p>Sorry, but Your Plugin requires the Pluginpass plugin to be installed and active.</p></div><?php
+    ?><div class="error"><p>This plugin/theme requires PluginPass plugin to be installed and active</p></div>
+<?php
 }
 ```
 
