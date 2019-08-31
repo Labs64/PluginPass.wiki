@@ -67,3 +67,28 @@ private function define_admin_hooks() {
 
 PluginPass Demo plugin should be visible now in your local WordPress instance.
 After plugin activation a new admin menu item will be accessible: `Settings->PluginPass Demo`.
+
+## Code sample
+
+Use the following code snippet as a starting point for your tests or PluginPass integration:
+
+```
+    if (!is_plugin_active('pluginpass/pluginpass.php') and current_user_can('activate_plugins')) {
+        // Stop activation redirect and show error
+        wp_die('Sorry, but this plugin requires the PluginPass Plugin to be installed and active. <br>');
+    }
+    $api_key = '588a16b3-d8b8-4a37-8965-b217eb93dc70';
+    $product_number = 'P6N6UW7U4';
+    $product_module_number = 'MN5VYRR54';
+    $plugin_folder = 'pluginpass-demo/pluginpass-demo.php';
+    $quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder, true /*has_consent*/);
+    if ($quard->validate($product_module_number)) {
+        echo "<div class=\"notice notice-success\"><p>Valid license(-s) for $product_module_number found.</p></div>";
+    } else {
+        $go_to_shop = $quard->get_shop_url();
+        echo "<div class=\"notice notice-error\"><p>No valid license(-s) for $product_module_number found!</p><p>Acquire licenses here: $go_to_shop</p></div>";
+    }
+    echo '<p>RAW Validation Result:</p><pre>';
+    print_r($quard->validation_result());
+    echo  '</pre>';
+```
