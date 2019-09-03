@@ -6,7 +6,11 @@ Without valid user's consent, NetLicensing validation call will be bypassed and 
 
 After collecting user's consent, the consent timestamp can be saved for further use in the database using the following code snippet:
 
-`$quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder, true /*has_consent*/);`
+```
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard($api_key, $product_number, $plugin_folder);
+$quard->set_consent(true);
+
+```
 
 ## Track plugin/theme usage
 
