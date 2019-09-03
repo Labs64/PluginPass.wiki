@@ -57,7 +57,6 @@ The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for perform
 - _string_ **$api_key**          : NetLicensing API Key (API Key with role _Licensee_ is recommended)
 - _string_ **$product_number**   : NetLicensing product number
 - _string_ **$plugin_folder**    : Relative path to your plugin folder
-- _boolean_ **$has_consent**     : (optional) False by default. Indicate whether you have the user's consent to use his personal data and send it to NetLicensing.
 
 #### Examples
 ```
@@ -70,8 +69,81 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 ```
 
-### Method `validate`
+### Method `set_consent`
+First of all, you need to obtain the consent of users to use their personal data and send them to NetLicensing, otherwise the validate method will always return false. It will be necessary to obtain consent only once, it will be stored in the database and automatically obtained when the function validate is called.
 
+#### Arguments
+*  _boolean_ **$has_consent** : Indicate whether you have the user's consent to use his personal data and send it to NetLicensing.
+
+```
+<?php
+
+$api_key        = 'My NetLicensing API Key';
+$product_number = 'My Product Number';
+$plugin_folder  = 'my-plugin/my-plugin.php';
+$module = 'My Product Module Number'
+
+$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
+
+print_r($quard->validate($model)); // a validate request will not be sent and function will return false;
+
+$quard->set_concent(true); // if true concent will be saved to db
+
+print_r($quard->validate($model)); // a validate request will be sent and function will return state of validation;
+
+```
+
+### Method `has_consent`
+Indicate whether you have the user's consent to use his personal data and send it to NetLicensing.
+
+#### Returns
+*  _boolean_
+
+```
+<?php
+
+	function my_some_function() {
+
+		$api_key        = 'My NetLicensing API Key';
+		$product_number = 'My Product Number';
+		$plugin_folder  = 'my-plugin/my-plugin.php';
+		$module         = 'My Product Module Number';
+
+		$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
+
+		if ( ! $quard->has_consent() ) {
+			if ( isset( $_GET['has_consent'] ) ) {
+
+				if ( $_GET['has_consent'] === true ) {
+					$quard->set_consent( true );
+				} else {
+					wp_die( 'I can not help you without your consent' )ж
+				}
+
+			} else {
+				my_function_to_get_consent_from_user();
+				exit();
+			}
+		}
+
+		if ( $quard->validate( $module ) ) {
+			// some code
+		}
+	}
+
+	function my_show_popup_or_page_to_get_consent_from_user() {
+		// show popup or page to get consent
+		global $wp;
+
+		$accept_url = esc_url( add_query_arg( array_merge( $wp->query_vars, [ 'has_consent' => true ] ), admin_url( $wp->request ) ) );
+
+		$cancel_url = esc_url( add_query_arg( array_merge( $wp->query_vars, [ 'has_consent' => false ] ), admin_url( $wp->request ) ) );
+
+		return "<a href='$accept_url'>Accept</a> <a href='$cancel_url'>Cancel</a>";
+	}
+```
+
+### Method `validate`
 Validate plugin feature(-s) for the current WordPress instance.
 
 #### Arguments
