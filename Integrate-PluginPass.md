@@ -4,7 +4,7 @@ To be able to use PluginPass [functions](#validate-plugin--theme-features) you n
 
 Following options can be suggested to achieve this.
 
-### Method 1 - Using `register_activation_hook`
+### Using `register_activation_hook`
 
 Add the following code snippet to the activation hook of your plugin:
 
@@ -46,32 +46,6 @@ if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active(
 		)
 	);
     }
-}
-```
-
-### Method 2 - Using `admin_init and admin_notices`
-
-Add admin area action with the following code snippet:
-
-```
-<?php
-add_action( 'admin_init', 'my_plugin_check_pluginpass' );
-
-function my_plugin_check_pluginpass() {
-    if ( is_admin() && current_user_can( 'activate_plugins' ) &&  !is_plugin_active( 'pluginpass-pro-plugintheme-licensing/pluginpass.php' ) ) {
-        add_action( 'admin_notices', 'my_plugin_notice' );
-
-        deactivate_plugins( plugin_basename( __FILE__ ) ); 
-
-        if ( isset( $_GET['activate'] ) ) {
-            unset( $_GET['activate'] );
-        }
-    }
-}
-
-function my_plugin_notice() {
-    ?><div class="error"><p>This plugin/theme requires PluginPass plugin to be installed and active</p></div>
-<?php
 }
 ```
 
