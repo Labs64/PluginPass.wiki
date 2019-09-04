@@ -15,38 +15,37 @@ register_activation_hook( __FILE__, 'my_plugin_activate' );
 function my_plugin_activate() {
 
 $pluginpass_slug   = 'pluginpass-pro-plugintheme-licensing';
-	    $pluginpass_folder = "$pluginpass_slug/pluginpass.php";
+$pluginpass_folder = "$pluginpass_slug/pluginpass.php";
 
-	    // Require PluginPass plugin
-	    if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active( $pluginpass_folder ) ) {
-		    // plugin installed but not activated
-		    if ( array_key_exists( $pluginpass_folder, get_plugins() ) ) {
-			    $pluginpass_activate_url = wp_nonce_url(
-				    self_admin_url( 'plugins.php?action=activate&plugin=' . $pluginpass_folder ),
-				    'activate-plugin_' . $pluginpass_folder
-			    );
+// Require PluginPass plugin
+if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active( $pluginpass_folder ) ) {
+        // plugin installed but not activated
+	if ( array_key_exists( $pluginpass_folder, get_plugins() ) ) {
+	        $pluginpass_activate_url = wp_nonce_url(
+		         self_admin_url( 'plugins.php?action=activate&plugin=' . $pluginpass_folder ),
+			'activate-plugin_' . $pluginpass_folder
+		);
 
-			    wp_die( sprintf(
-					    'This plugin/theme requires PluginPass plugin to be installed and active.<br> <a href="%s">%s</a>',
-					    $pluginpass_activate_url,
-					    'Activate PluginPass now &raquo;'
-				    )
-			    );
-		    }
+		wp_die( sprintf(
+			'This plugin/theme requires PluginPass plugin to be installed and active.<br> <a href="%s">%s</a>',
+			$pluginpass_activate_url,
+			'Activate PluginPass now &raquo;'
+			)
+		);
+	}
 
-		    $pluginpass_install_url = wp_nonce_url(
-			    self_admin_url( 'update.php?action=install-plugin&plugin=' . $pluginpass_slug ),
-			    'install-plugin_' . $pluginpass_slug
-		    );
+	$pluginpass_install_url = wp_nonce_url(
+		self_admin_url( 'update.php?action=install-plugin&plugin=' . $pluginpass_slug ),
+		'install-plugin_' . $pluginpass_slug
+	);
 
-		    wp_die( sprintf(
-				    'This plugin/theme requires PluginPass plugin to be installed and active.<br> <a href="%s">%s</a>',
-				    $pluginpass_install_url,
-				    'Install PluginPass now &raquo;'
-			    )
-		    );
-	    }
-
+	wp_die( sprintf(
+		      'This plugin/theme requires PluginPass plugin to be installed and active.<br> <a href="%s">%s</a>',
+		      $pluginpass_install_url,
+		      'Install PluginPass now &raquo;'
+		)
+	);
+    }
 }
 ```
 
