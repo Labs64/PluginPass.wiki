@@ -27,7 +27,7 @@ if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active(
 		);
 
 		wp_die( sprintf(
-			'This plugin/theme requires PluginPass plugin to be installed and active.<br> <a href="%s">%s</a>',
+			'This plugin/theme requires PluginPass plugin to be installed and active.<br><br> <a class="button button-primary" href="%s">%s</a>',
 			$pluginpass_activate_url,
 			'Activate PluginPass now &raquo;'
 			)
@@ -40,7 +40,7 @@ if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active(
 	);
 
 	wp_die( sprintf(
-		      'This plugin/theme requires PluginPass plugin to be installed and active.<br> <a href="%s">%s</a>',
+		      'This plugin/theme requires PluginPass plugin to be installed and active.<br><br> <a class="button button-primary" href="%s">%s</a>',
 		      $pluginpass_install_url,
 		      'Install PluginPass now &raquo;'
 		)
