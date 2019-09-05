@@ -144,10 +144,10 @@ Indicate whether you have the user's consent to use his personal data and send i
 ```
 
 ### Method `validate`
-Validate plugin feature(-s) for the current WordPress instance.
+Validate plugin module(-s) for the current WordPress instance.
 
 #### Arguments
-*  _string_ **$feature** : The plugin feature to be checked, equal NetLicensing "product module number", or if you use feature license model equal "product module number.license template number".
+*  _string_ **$module** : The plugin module to be checked, equal NetLicensing "product module number", or if you use feature license model equal "product module number.license template number".
 
 #### Returns
 * _boolean_ : The status, whether this feature is available.
@@ -183,7 +183,7 @@ License Models Validation:
 
 * [Multi-Feature](http://l64.cc/nlMFT)
 
-In this case $feature argument will contain the product module number and the license template number joined by a dot, example "my_product_module_number.my_license_template_number".
+In this case $module argument will contain the product module number and the license template number joined by a dot, example "my_product_module_number.my_license_template_number".
 
 #### Examples
 
@@ -221,7 +221,7 @@ if ( $quard->validate( 'articles.delete' ) ) {
 Return array of the validation result
 
 #### Arguments
-*  _string_ **$feature** : The plugin feature to return result (optional), if doesn't set returns the entire validation result.
+*  _string_ **$module** : The plugin module to return result (optional), if doesn't set returns the entire validation result.
 
 #### Returns
 * _array_ || _null_ : Return array of validation result or null if validation doen't exists.
