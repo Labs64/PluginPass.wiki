@@ -1,4 +1,4 @@
-To be able to use PluginPass [functions](#validate-plugin--theme-features) you need to define plugin as a [dependency](#define-pluginpass-as-a-dependency) to your plugin and/or theme.
+To be able to use PluginPass [functions](#validate-plugin--theme-features) you need to define plugin as a [dependency](#define-pluginpass-as-a-dependency) to your plugin or theme.
 
 ## Define PluginPass as a dependency
 
@@ -72,8 +72,7 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 ### Method `set_consent`
 First of all, you need to obtain the consent of users to use their personal data and send them to NetLicensing, otherwise the validate method will always return false. It will be necessary to obtain consent only once, it will be stored in the database and automatically obtained when the function validate is called.
 
-#### Arguments
-*  _boolean_ **$has_consent** : Indicate whether you have the user's consent to use his personal data and send it to NetLicensing.
+#### Examples
 
 ```
 <?php
@@ -87,7 +86,7 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 
 print_r($quard->validate($model)); // a validate request will not be sent and function will return false;
 
-$quard->set_concent(true); // if true concent will be saved to db
+$quard->set_concent(); // if true concent will be saved to db
 
 print_r($quard->validate($model)); // a validate request will be sent and function will return state of validation;
 
