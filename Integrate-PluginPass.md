@@ -20,31 +20,31 @@ $pluginpass_folder = "$pluginpass_slug/pluginpass.php";
 // Require PluginPass plugin
 if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active( $pluginpass_folder ) ) {
         // plugin installed but not activated
-	if ( array_key_exists( $pluginpass_folder, get_plugins() ) ) {
-	        $pluginpass_activate_url = wp_nonce_url(
-		         self_admin_url( 'plugins.php?action=activate&plugin=' . $pluginpass_folder ),
-			'activate-plugin_' . $pluginpass_folder
-		);
+  if ( array_key_exists( $pluginpass_folder, get_plugins() ) ) {
+          $pluginpass_activate_url = wp_nonce_url(
+             self_admin_url( 'plugins.php?action=activate&plugin=' . $pluginpass_folder ),
+      'activate-plugin_' . $pluginpass_folder
+    );
 
-		wp_die( sprintf(
-			'This plugin/theme requires PluginPass plugin to be installed and active.<br><br> <a class="button button-primary" href="%s">%s</a>',
-			$pluginpass_activate_url,
-			'Activate PluginPass now &raquo;'
-			)
-		);
-	}
+    wp_die( sprintf(
+      'This plugin/theme requires PluginPass plugin to be installed and active.<br><br> <a class="button button-primary" href="%s">%s</a>',
+      $pluginpass_activate_url,
+      'Activate PluginPass now &raquo;'
+      )
+    );
+  }
 
-	$pluginpass_install_url = wp_nonce_url(
-		self_admin_url( 'update.php?action=install-plugin&plugin=' . $pluginpass_slug ),
-		'install-plugin_' . $pluginpass_slug
-	);
+  $pluginpass_install_url = wp_nonce_url(
+    self_admin_url( 'update.php?action=install-plugin&plugin=' . $pluginpass_slug ),
+    'install-plugin_' . $pluginpass_slug
+  );
 
-	wp_die( sprintf(
-		      'This plugin/theme requires PluginPass plugin to be installed and active.<br><br> <a class="button button-primary" href="%s">%s</a>',
-		      $pluginpass_install_url,
-		      'Install PluginPass now &raquo;'
-		)
-	);
+  wp_die( sprintf(
+          'This plugin/theme requires PluginPass plugin to be installed and active.<br><br> <a class="button button-primary" href="%s">%s</a>',
+          $pluginpass_install_url,
+          'Install PluginPass now &raquo;'
+    )
+  );
     }
 }
 ```
@@ -104,45 +104,45 @@ Method `has_consent()` returns `true` if user consent is available and his perso
 ```
 <?php
 
-	function my_some_function() {
+  function my_some_function() {
 
-		$api_key        = 'My NetLicensing API Key';
-		$product_number = 'My Product Number';
-		$plugin_folder  = 'my-plugin/my-plugin.php';
-		$module         = 'My Product Module Number';
+    $api_key        = 'My NetLicensing API Key';
+    $product_number = 'My Product Number';
+    $plugin_folder  = 'my-plugin/my-plugin.php';
+    $module         = 'My Product Module Number';
 
-		$quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
+    $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-		if ( ! $quard->has_consent() ) {
-			if ( isset( $_GET['has_consent'] ) ) {
+    if ( ! $quard->has_consent() ) {
+      if ( isset( $_GET['has_consent'] ) ) {
 
-				if ( $_GET['has_consent'] === true ) {
-					$quard->set_consent();
-				} else {
-					wp_die( 'User consent must be available to process personal data!' )ж
-				}
+        if ( $_GET['has_consent'] === true ) {
+          $quard->set_consent();
+        } else {
+          wp_die( 'User consent must be available to process personal data!' )ж
+        }
 
-			} else {
-				my_function_get_user_consent();
-				exit();
-			}
-		}
+      } else {
+        my_function_get_user_consent();
+        exit();
+      }
+    }
 
-		if ( $quard->validate( $module ) ) {
-			// some code
-		}
-	}
+    if ( $quard->validate( $module ) ) {
+      // some code
+    }
+  }
 
-	function my_function_get_user_consent() {
-		// show popup or page to obtain user consent
-		global $wp;
+  function my_function_get_user_consent() {
+    // show popup or page to obtain user consent
+    global $wp;
 
-		$accept_url = esc_url( add_query_arg( array_merge( $wp->query_vars, [ 'has_consent' => true ] ), admin_url( $wp->request ) ) );
+    $accept_url = esc_url( add_query_arg( array_merge( $wp->query_vars, [ 'has_consent' => true ] ), admin_url( $wp->request ) ) );
 
-		$cancel_url = esc_url( add_query_arg( array_merge( $wp->query_vars, [ 'has_consent' => false ] ), admin_url( $wp->request ) ) );
+    $cancel_url = esc_url( add_query_arg( array_merge( $wp->query_vars, [ 'has_consent' => false ] ), admin_url( $wp->request ) ) );
 
-		return "<a href='$accept_url'>Accept</a> <a href='$cancel_url'>Cancel</a>";
-	}
+    return "<a href='$accept_url'>Accept</a> <a href='$cancel_url'>Cancel</a>";
+  }
 ```
 
 ### Method `validate`
@@ -176,8 +176,8 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 $feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( $quard->validate( $feature ) ) {
-	// user has had a valid license for product module with number "my_product_module_number"
-	// ...
+  // user has had a valid license for product module with number "my_product_module_number"
+  // ...
 } 
 
 ```
@@ -204,18 +204,18 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 
 
 if ( $quard->validate( 'articles.create' ) ) {
-	// user has had a valid license for product module with number "articles" and license template with the number "create"
-	// ...
+  // user has had a valid license for product module with number "articles" and license template with the number "create"
+  // ...
 }
 
 if ( $quard->validate( 'articles.edit' ) ) {
-	// user has had a valid license for product module with number "articles" and license template with the number "edit"
-	// ...
+  // user has had a valid license for product module with number "articles" and license template with the number "edit"
+  // ...
 }
 
 if ( $quard->validate( 'articles.delete' ) ) {
-	// user has had a valid license for product module with number "articles" and license template with the number "delete"
-	// ...
+  // user has had a valid license for product module with number "articles" and license template with the number "delete"
+  // ...
 }
 ```
 
@@ -295,10 +295,10 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 $feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( !$quard->validate( $feature ) ) {
-	// user hasn't had a valid license for product module with number "my_product_module_number"
+  // user hasn't had a valid license for product module with number "my_product_module_number"
 
-	// open shop
-	$quard->open_shop('http://my-domain.com/success', 'Back to site', 'http://my-domain.com/cancel', 'Cancel and Back to site');
+  // open shop
+  $quard->open_shop('http://my-domain.com/success', 'Back to site', 'http://my-domain.com/cancel', 'Cancel and Back to site');
 }
 ```
 
@@ -326,9 +326,9 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 $feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
 
 if ( !$quard->validate( $feature ) ) {
-	// user hasn't had a valid license for product module with number "my_product_module_number"
+  // user hasn't had a valid license for product module with number "my_product_module_number"
 
-	// get shop url
-	echo $quard->get_shop_url(); // https://go.netlicensing.io/shop/v2/?shoptoken=686f5554-5978-4a68-a7f0-0b4996e8826c 
+  // get shop url
+  echo $quard->get_shop_url(); // https://go.netlicensing.io/shop/v2/?shoptoken=686f5554-5978-4a68-a7f0-0b4996e8826c 
 }
 ```
