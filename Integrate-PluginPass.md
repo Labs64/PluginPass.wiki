@@ -183,10 +183,10 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'my_product_module_number'; // "my_product_module_number" is the number of product module
+$feature = 'PRODUCT_MODULE_NUMBER'; // "PRODUCT_MODULE_NUMBER" is the number of product module
 
 if ( $quard->validate( $feature ) ) {
-  // user has a valid license for product module with the number "my_product_module_number"
+  // user has a valid license for product module with the number "PRODUCT_MODULE_NUMBER"
   // ...
 } 
 
@@ -296,10 +296,10 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'my_product_module_number'; // "my_product_module_number" is the number of product module
+$feature = 'PRODUCT_MODULE_NUMBER'; // "PRODUCT_MODULE_NUMBER" is the number of product module
 
 if ( !$quard->validate( $feature ) ) {
-  // user doesn't have a valid license for product module with the number "my_product_module_number"
+  // user doesn't have a valid license for product module with the number "PRODUCT_MODULE_NUMBER"
 
   // open shop
   $quard->open_shop('https://my-domain.com/success', 'Back to site', 'https://my-domain.com/cancel', 'Cancel and Back to site');
@@ -330,10 +330,10 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'my_product_module_number'; // "my_product_module_number" is the number of product module
+$feature = 'PRODUCT_MODULE_NUMBER'; // "PRODUCT_MODULE_NUMBER" is the number of product module
 
 if ( !$quard->validate( $feature ) ) {
-  // user doesn't have a valid license for product module with the number "my_product_module_number"
+  // user doesn't have a valid license for product module with the number "PRODUCT_MODULE_NUMBER"
 
   // get shop url
   echo $quard->get_shop_url(); // https://go.netlicensing.io/shop/v2/?shoptoken=686f5554-5978-4a68-a7f0-0b4996e8826c 
