@@ -304,13 +304,16 @@ if ( !$quard->validate( $feature ) ) {
 
 ### Method `get_shop_url`
 
-Generate shop URL for license acquisition.
+Generate shop NetLicensing URL for license acquisition.
 
 #### Arguments
-*  _string_ **$successUrl** : (optional) Take customers to this URL when they finish checkout.
-*  _string_ **$successUrlTitle** : (optional) Shop link title for successful checkout process.
-*  _string_ **$cancelUrl** : (optional) Take customers to this URL when they cancel their checkout.
-*  _string_ **$cancelUrlTitle** : (optional) Shop link title for cancel checkout process.
+*  _string_ **$successUrl** : (optional) Forward customer to this URL after successful checkout.
+*  _string_ **$successUrlTitle** : (optional) Link title for successful checkout.
+*  _string_ **$cancelUrl** : (optional) Forward customer to this URL after cancelled checkout.
+*  _string_ **$cancelUrlTitle** : (optional) Link title for cancelled checkout.
+
+#### Returns
+*  _string_ **$url** : NetLicensing Shop URL.
 
 #### Examples
 
