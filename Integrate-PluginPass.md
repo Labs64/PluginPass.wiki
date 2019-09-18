@@ -51,10 +51,10 @@ if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active(
 
 ## Validate plugin & theme features
 
-The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for performing plugin/teme validation as well as other useful functions to work with the NetLicensing [RESTful API](https://www.labs64.de/confluence/x/pwCo).
+The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for performing plugin/theme validation, as well as other useful functions to work with the NetLicensing [RESTful API](https://www.labs64.de/confluence/x/pwCo).
 
 #### Constructor arguments
-- _string_ **$api_key**          : NetLicensing API Key (API Key with role _Licensee_ is recommended)
+- _string_ **$api_key**          : NetLicensing API Key ([API Key](https://ui.netlicensing.io/#/settings) with role _Licensee_ is recommended)
 - _string_ **$product_number**   : NetLicensing product number
 - _string_ **$plugin_folder**    : Relative path to your plugin folder
 
@@ -70,7 +70,9 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 ```
 
 ### Method `set_consent`
-First of all, you need to obtain the consent of users to use their personal data and send them to NetLicensing, otherwise the validate method will always return false. It will be necessary to obtain consent only once, it will be stored in the database and automatically obtained when the function validate is called.
+To be able to validate plugin or theme installed in customer's WordPress instance, user consent should be given to process personal data.
+All validate() requests without user consent will always return `false`.
+Method `set_consent()` need to be called only once. After a successful call, user consent will be stored in the database and used for all NetLicensing call.
 
 #### Examples
 
@@ -80,15 +82,15 @@ First of all, you need to obtain the consent of users to use their personal data
 $api_key        = 'My NetLicensing API Key';
 $product_number = 'My Product Number';
 $plugin_folder  = 'my-plugin/my-plugin.php';
-$module = 'My Product Module Number'
+$module         = 'My Product Module Number'
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-print_r($quard->validate($model)); // a validate request will not be sent and function will return false;
+print_r($quard->validate($model)); // validate() request will not be sent and return false
 
-$quard->set_concent(); // if true concent will be saved to db
+$quard->set_concent();
 
-print_r($quard->validate($model)); // a validate request will be sent and function will return state of validation;
+print_r($quard->validate($model)); // validate() request will be sent and return plugin/theme validation status
 
 ```
 
