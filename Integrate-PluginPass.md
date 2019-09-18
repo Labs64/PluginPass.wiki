@@ -95,10 +95,11 @@ print_r($quard->validate($model)); // validate() request will be sent and return
 ```
 
 ### Method `has_consent`
-Indicate whether you have the user's consent to use his personal data and send it to NetLicensing.
+
+Method `has_consent()` returns `true` if user consent is available and his personal data can be processed.
 
 #### Returns
-*  _boolean_
+*  _boolean_ : `true` if user consent is available
 
 ```
 <?php
@@ -116,13 +117,13 @@ Indicate whether you have the user's consent to use his personal data and send i
 			if ( isset( $_GET['has_consent'] ) ) {
 
 				if ( $_GET['has_consent'] === true ) {
-					$quard->set_consent( true );
+					$quard->set_consent();
 				} else {
-					wp_die( 'I can not help you without your consent' )ж
+					wp_die( 'User consent must be available to process personal data!' )ж
 				}
 
 			} else {
-				my_function_to_get_consent_from_user();
+				my_function_get_user_consent();
 				exit();
 			}
 		}
@@ -132,8 +133,8 @@ Indicate whether you have the user's consent to use his personal data and send i
 		}
 	}
 
-	function my_show_popup_or_page_to_get_consent_from_user() {
-		// show popup or page to get consent
+	function my_function_get_user_consent() {
+		// show popup or page to obtain user consent
 		global $wp;
 
 		$accept_url = esc_url( add_query_arg( array_merge( $wp->query_vars, [ 'has_consent' => true ] ), admin_url( $wp->request ) ) );
@@ -145,6 +146,7 @@ Indicate whether you have the user's consent to use his personal data and send i
 ```
 
 ### Method `validate`
+
 Validate plugin module(-s) for the current WordPress instance.
 
 #### Arguments
