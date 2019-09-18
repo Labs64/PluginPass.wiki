@@ -53,7 +53,7 @@ if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active(
 
 The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for performing plugin/theme validation, as well as other useful functions to work with the NetLicensing [RESTful API](https://www.labs64.de/confluence/x/pwCo).
 
-* [Constructor](#constructor)
+* [constructor](#constructor)
 * [set_consent](#method-set_consent)
 * [has_consent](#method-has_consent)
 * [validate](#method-validate)
@@ -231,13 +231,13 @@ if ( $quard->validate( 'articles.delete' ) ) {
 
 ### Method `validation_result`
 
-Return array of the validation result
+Return validation result as an array.
 
 #### Arguments
-*  _string_ **$module** : The plugin module to return result (optional), if doesn't set returns the entire validation result.
+*  _string_ **$module** : (optional) The plugin's module validation result. If not provided returns the complete validation result.
 
 #### Returns
-* _array_ || _null_ : Return array of validation result or null if validation doen't exists.
+* _array_ || _null_ : Return validation result array or null if the validation doesn't exist.
 
 #### Examples
 
@@ -260,14 +260,14 @@ print_r($quard->validation_result());
  *           [valid] => true
  *           [licensingModel] => Subscription
  *           [expires] => 2019-08-19T19:44:00.224Z
- *           [productModuleName] => Some Product Module Name
- *           [productModuleNumber] => Some Product Module Number
+ *           [productModuleName] => Product Module Name
+ *           [productModuleNumber] => PRODUCT_MODULE_NUMBER
  *      )
  *
  * )
  */
 
-print_r($quard->validation_result('Some Product Module Number'));
+print_r($quard->validation_result('PRODUCT_MODULE_NUMBER'));
 
 /*
  *  Array
@@ -275,8 +275,8 @@ print_r($quard->validation_result('Some Product Module Number'));
  *   [valid] => true
  *   [licensingModel] => Subscription
  *   [expires] => 2019-08-19T19:44:00.224Z
- *   [productModuleName] => Some Product Module Name
- *   [productModuleNumber] => Some Product Module Number
+ *   [productModuleName] => Product Module Name
+ *   [productModuleNumber] => PRODUCT_MODULE_NUMBER
  * )
  */
 ```
