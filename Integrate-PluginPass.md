@@ -157,17 +157,17 @@ Method `has_consent()` returns `true` if user consent is available and his perso
 
 ### Method `validate`
 
-Validate plugin module(-s) for the current WordPress instance.
+Validate plugin or theme module(-s) for the current WordPress instance.
 
 #### Arguments
-*  _string_ **$module** : The plugin module to be checked, equal NetLicensing "product module number", or if you use feature license model equal "product module number.license template number".
+*  _string_ **$module** : The plugin or theme module to be validated.
 
 #### Returns
-* _boolean_ : The status, whether this feature is available.
+* _boolean_ : Validation status - `true` if requested is available and can be used, otherwise `false`.
 
 #### Examples
 
-Validation for license models:
+**Validation for license models:**
 
 * [Try & Buy (Time Limited Evaluation)](http://l64.cc/nlTNB)
 * [Subscription (Time Volume)](http://l64.cc/nlSUB)
@@ -183,16 +183,16 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
+$feature = 'my_product_module_number'; // "my_product_module_number" is the number of product module
 
 if ( $quard->validate( $feature ) ) {
-  // user has had a valid license for product module with number "my_product_module_number"
+  // user has a valid license for product module with the number "my_product_module_number"
   // ...
 } 
 
 ```
 
-License Models Validation:
+**License Models Validation:**
 
 * [Multi-Feature](http://l64.cc/nlMFT)
 
@@ -214,17 +214,17 @@ $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number,
 
 
 if ( $quard->validate( 'articles.create' ) ) {
-  // user has had a valid license for product module with number "articles" and license template with the number "create"
+  // user has a valid license for product module with number "articles" and license template with the number "create"
   // ...
 }
 
 if ( $quard->validate( 'articles.edit' ) ) {
-  // user has had a valid license for product module with number "articles" and license template with the number "edit"
+  // user has a valid license for product module with number "articles" and license template with the number "edit"
   // ...
 }
 
 if ( $quard->validate( 'articles.delete' ) ) {
-  // user has had a valid license for product module with number "articles" and license template with the number "delete"
+  // user has a valid license for product module with number "articles" and license template with the number "delete"
   // ...
 }
 ```
