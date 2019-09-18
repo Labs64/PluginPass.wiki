@@ -273,13 +273,13 @@ print_r($quard->validation_result('Some Product Module Number'));
 
 ### Method `open_shop`
 
-Redirect the user to the Shop URL for license acquisition.
+Redirect the user to the NetLicensing Shop for license acquisition.
 
 #### Arguments
-*  _string_ **$successUrl** : (optional) Take customers to this URL when they finish checkout.
-*  _string_ **$successUrlTitle** : (optional) Shop link title for successful checkout process.
-*  _string_ **$cancelUrl** : (optional) Take customers to this URL when they cancel their checkout.
-*  _string_ **$cancelUrlTitle** : (optional) Shop link title for cancel checkout process.
+*  _string_ **$successUrl** : (optional) Forward customer to this URL after successful checkout.
+*  _string_ **$successUrlTitle** : (optional) Link title for successful checkout.
+*  _string_ **$cancelUrl** : (optional) Forward customer to this URL after cancelled checkout.
+*  _string_ **$cancelUrlTitle** : (optional) Link title for cancelled checkout.
 
 #### Examples
 
@@ -292,13 +292,13 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
+$feature = 'my_product_module_number'; // "my_product_module_number" is the number of product module
 
 if ( !$quard->validate( $feature ) ) {
-  // user hasn't had a valid license for product module with number "my_product_module_number"
+  // user doesn't have a valid license for product module with the number "my_product_module_number"
 
   // open shop
-  $quard->open_shop('http://my-domain.com/success', 'Back to site', 'http://my-domain.com/cancel', 'Cancel and Back to site');
+  $quard->open_shop('https://my-domain.com/success', 'Back to site', 'https://my-domain.com/cancel', 'Cancel and Back to site');
 }
 ```
 
@@ -326,10 +326,10 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-$feature = 'my_product_module_number'; // "my_product_module_number" is number of product module
+$feature = 'my_product_module_number'; // "my_product_module_number" is the number of product module
 
 if ( !$quard->validate( $feature ) ) {
-  // user hasn't had a valid license for product module with number "my_product_module_number"
+  // user doesn't have a valid license for product module with the number "my_product_module_number"
 
   // get shop url
   echo $quard->get_shop_url(); // https://go.netlicensing.io/shop/v2/?shoptoken=686f5554-5978-4a68-a7f0-0b4996e8826c 
