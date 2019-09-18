@@ -196,7 +196,7 @@ if ( $quard->validate( $feature ) ) {
 
 * [Multi-Feature](http://l64.cc/nlMFT)
 
-For this license model `$module` argument should be provided as a concatenation of the product module number and the license template number to be validated; e.g. `PRODUCT_MODULE_NUMBER.LICENSE_TEMPLATE_NUMBER`.
+**Note:** For this license model `$module` argument should be provided as a concatenation of the product module number and the license template number to be validated; e.g. `PRODUCT_MODULE_NUMBER.LICENSE_TEMPLATE_NUMBER`.
 
 #### Examples
 
@@ -220,7 +220,7 @@ if ( $quard->validate( 'PRODUCT_MODULE_NUMBER.FEATURE2' ) ) {
 }
 ```
 
-**Note:** Following NetLicensing license models aren't tested yet with PluginPass: *Pricing Table*, *Rental*, *Floating*, *Node-Locked*.
+**Note:** Following NetLicensing license models aren't tested with [PluginPass](https://wordpress.org/plugins/pluginpass-pro-plugintheme-licensing/) yet: *Pricing Table*, *Rental*, *Floating*, *Node-Locked*.
 Please do not hesitate to [provide your use case](https://github.com/Labs64/PluginPass/issues), which might include the above models. We'll be happy to elaborate on this.
 
 ### Method `validation_result`
