@@ -163,7 +163,7 @@ Validate plugin or theme module(-s) for the current WordPress instance.
 *  _string_ **$module** : The plugin or theme module to be validated.
 
 #### Returns
-* _boolean_ : Validation status - `true` if requested is available and can be used, otherwise `false`.
+* _boolean_ : Validation status - `true` if requested feature is available and can be used, otherwise `false`.
 
 #### Examples
 
@@ -196,7 +196,7 @@ if ( $quard->validate( $feature ) ) {
 
 * [Multi-Feature](http://l64.cc/nlMFT)
 
-In this case $module argument will contain the product module number and the license template number joined by a dot, example "my_product_module_number.my_license_template_number".
+For this license model `$module` argument should be provided as a concatenation of the product module number and the license template number to be validated; e.g. `PRODUCT_MODULE_NUMBER.LICENSE_TEMPLATE_NUMBER`.
 
 #### Examples
 
@@ -209,22 +209,13 @@ $plugin_folder  = 'my-plugin/my-plugin.php';
 
 $quard = new \PluginPass\Inc\Common\PluginPass_Guard( $api_key, $product_number, $plugin_folder );
 
-// let's imagine that we have product module number: "articles"
-// and several license template numbers: "create", "edit", "delete"
-
-
-if ( $quard->validate( 'articles.create' ) ) {
-  // user has a valid license for product module with number "articles" and license template with the number "create"
+if ( $quard->validate( 'PRODUCT_MODULE_NUMBER.FEATURE1' ) ) {
+  // user has a valid license for product module with number "PRODUCT_MODULE_NUMBER" and license template with the number "FEATURE1"
   // ...
 }
 
-if ( $quard->validate( 'articles.edit' ) ) {
-  // user has a valid license for product module with number "articles" and license template with the number "edit"
-  // ...
-}
-
-if ( $quard->validate( 'articles.delete' ) ) {
-  // user has a valid license for product module with number "articles" and license template with the number "delete"
+if ( $quard->validate( 'PRODUCT_MODULE_NUMBER.FEATURE2' ) ) {
+  // user has a valid license for product module with number "PRODUCT_MODULE_NUMBER" and license template with the number "FEATURE2"
   // ...
 }
 ```
