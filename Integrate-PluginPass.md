@@ -2,7 +2,7 @@ To be able to use PluginPass [functions](#validate-plugin--theme-features) you n
 
 ## Define PluginPass as a dependency
 
-Following options can be suggested to achieve this.
+Following option(-s) can be suggested to achieve this.
 
 ### Using `register_activation_hook`
 
