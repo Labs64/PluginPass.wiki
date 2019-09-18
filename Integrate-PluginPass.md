@@ -169,8 +169,8 @@ Validate plugin or theme module(-s) for the current WordPress instance.
 
 **Validation for license models:**
 
-* [Try & Buy (Time Limited Evaluation)](http://l64.cc/nlTNB)
-* [Subscription (Time Volume)](http://l64.cc/nlSUB)
+* [Try & Buy](http://l64.cc/nlTNB)
+* [Subscription](http://l64.cc/nlSUB)
 * [Pay-per-Use](http://l64.cc/nlPPU)
 * [Quota](http://l64.cc/nlQTA)
 
@@ -192,7 +192,7 @@ if ( $quard->validate( $feature ) ) {
 
 ```
 
-**License Models Validation:**
+**Validation for license models:**
 
 * [Multi-Feature](http://l64.cc/nlMFT)
 
@@ -228,6 +228,9 @@ if ( $quard->validate( 'articles.delete' ) ) {
   // ...
 }
 ```
+
+**Note:** Following NetLicensing license models aren't tested yet with PluginPass: *Pricing Table*, *Rental*, *Floating*, *Node-Locked*.
+Please do not hesitate to [provide your use case](https://github.com/Labs64/PluginPass/issues), which might include the above models. We'll be happy to elaborate on this.
 
 ### Method `validation_result`
 
