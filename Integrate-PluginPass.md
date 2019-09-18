@@ -53,7 +53,17 @@ if ( is_admin() && current_user_can( 'activate_plugins' ) && ! is_plugin_active(
 
 The `\PluginPass\Inc\Common\PluginPass_Guard` class contains methods for performing plugin/theme validation, as well as other useful functions to work with the NetLicensing [RESTful API](https://www.labs64.de/confluence/x/pwCo).
 
-#### Constructor arguments
+* [Constructor](#constructor)
+* [set_consent](#method-set_consent)
+* [has_consent](#method-has_consent)
+* [validate](#method-validate)
+* [validation_result](#method-validation_result)
+* [open_shop](#method-open_shop)
+* [get_shop_url](#method-get_shop_url)
+
+### Constructor
+
+#### Arguments
 - _string_ **$api_key**          : NetLicensing API Key ([API Key](https://ui.netlicensing.io/#/settings) with role _Licensee_ is recommended)
 - _string_ **$product_number**   : NetLicensing product number
 - _string_ **$plugin_folder**    : Relative path to your plugin folder
